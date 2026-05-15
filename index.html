@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>表白页面</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 漂浮元素容器 -->
+    <div id="floating-elements"></div>
+
+    <!-- 主页面容器 -->
+    <div id="main-page" class="page-container">
+        <h1 class="title">你能和我在一起吗？</h1>
+        <div class="button-container">
+            <button id="agree-btn" class="btn agree-btn">同意</button>
+            <button id="disagree-btn" class="btn disagree-btn">不同意</button>
+        </div>
+        <div id="tip-message" class="tip-message"></div>
+    </div>
+
+    <!-- 成功页面容器（初始隐藏） -->
+    <div id="success-page" class="page-container hidden">
+        <h1 class="success-title">谢谢宝宝，好喜欢你</h1>
+        <div class="success-heart">♥</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* 背景渐变 */
+    background: linear-gradient(to bottom, #FFE5EC, #FFF5F7);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    color: #333333;
+    overflow: hidden;
+
+    /* 页面加载淡入效果 */
+    opacity: 0;
+    animation: fadeIn 0.8s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 页面容器样式 */
+.page-container {
+    text-align: center;
+    z-index: 10;
+    position: relative;
+}
+
+.hidden {
+    display: none;
+}
+
+/* 主页面样式 */
+#main-page {
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+#main-page.fade-out {
+    opacity: 0;
+}
+
+/* 成功页面样式 */
+#success-page {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+#success-page.fade-in {
+    opacity: 1;
+    display: block;
+}
+
+/* 主标题样式 */
+.title {
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 50px;
+    color: #333333;
+}
+
+/* 成功页面标题样式 */
+.success-title {
+    font-size: 48px;
+    font-weight: 600;
+    color: #FF6B9D;
+    margin-bottom: 30px;
+}
+
+/* 按钮容器样式 */
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+/* 按钮通用样式 */
+.btn {
+    padding: 12px 24px;
+    width: 180px;
+    height: 50px;
+    font-size: 20px;
+    font-weight: 500;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+
+    /* 初始状态 */
+    transform: scale(1);
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* 同意按钮样式 */
+.agree-btn {
+    background: linear-gradient(to right, #FF6B9D, #FFA07A);
+}
+
+/* 不同意按钮样式 */
+.disagree-btn {
+    background: linear-gradient(to right, #9B59B6, #3498DB);
+}
+
+/* 按钮跳动动画 */
+@keyframes bounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.agree-btn.bounce {
+    animation: bounce 0.5s ease;
+}
+
+/* 提示文字样式 */
+.tip-message {
+    font-size: 16px;
+    color: #FF6B9D;
+    margin-top: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    min-height: 20px;
+}
+
+.tip-message.show {
+    opacity: 1;
+}
+
+.tip-message.fade-out {
+    opacity: 0;
+}
+
+/* 成功页面心心样式 */
+.success-heart {
+    font-size: 100px;
+    color: #FF6B9D;
+    animation: heartBeat 1s ease infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.1);
+    }
+    50% {
+        transform: scale(1);
+    }
+    75% {
+        transform: scale(1.05);
+    }
+}
+
+/* 漂浮元素容器 */
+#floating-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 漂浮元素通用样式 */
+.floating-item {
+    position: absolute;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* 心心元素样式 */
+.heart {
+    font-size: 30px;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-25px) rotate(5deg);
+    }
+}
+
+/* 星星元素样式 */
+.star {
+    font-size: 20px;
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 云朵元素样式 */
+.cloud {
+    width: 80px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    animation: drift 20s linear infinite;
+}
+
+@keyframes drift {
+    from {
+        transform: translateX(-100px);
+    }
+    to {
+        transform: translateX(calc(100vw + 100px));
+    }
+}
+
+/* 动画延迟变体（让元素不同时动画） */
+.heart-delay-1 {
+    animation-delay: 1s;
+}
+
+.heart-delay-2 {
+    animation-delay: 2s;
+}
+
+.heart-delay-3 {
+    animation-delay: 3s;
+}
+
+.star-delay-1 {
+    animation-delay: 0.5s;
+}
+
+.star-delay-2 {
+    animation-delay: 1s;
+}
+
+.cloud-delay-1 {
+    animation-delay: 5s;
+}
+
+.cloud-delay-2 {
+    animation-delay: 10s;
+}
